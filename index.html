@@ -3,135 +3,300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yaguareté Audio — plugins gratuitos</title>
-<meta name="description" content="Yaguareté Audio: plugins gratuitos de bateria, teclados, pianos, sintetizadores famosos e utilitários de áudio. Windows, Mac e Linux.">
+<title>Yaguareté Audio — OpenDrums · OpenKeys · Utilitários</title>
+<meta name="description" content="Yaguareté Audio: plugins gratuitos de bateria, teclados, pianos, sintetizadores famosos e utilitários. OpenDrums, Mr. M e LimpaTudo. Windows, Mac e Linux.">
 <style>
-:root{--ink:#f3ead9;--ink-dim:#cbbfa5;--ink-faint:#9c8f74;--panel:#171512;--panel-2:#201d18;--line:#3d372c;--orange:#e07b2a;--orange-hi:#f2913d;--orange-deep:#b35a17;--cream:#efe3c8;--wood-1:#5a3d24;--wood-2:#7a5433;--wood-3:#4a3018;--wood-4:#8a653c;--radius:14px;--fd:"Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif;--fb:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+:root{--bg:#0a0908;--bg2:#12100d;--panel:#171410;--line:#2b251c;--ink:#f5eedd;--dim:#c9b995;--faint:#8f8168;--orange:#e07b2a;--orange-hi:#f59a44;--gold:#d9a84e;--cream:#efe3c8;--fd:"Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif;--fb:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;background:radial-gradient(1100px 520px at 50% -120px,rgba(255,176,84,.20),transparent 62%),linear-gradient(180deg,#14110d,#0d0b09);min-height:100vh}
-a{color:var(--orange-hi)}
-.cabinet{max-width:1060px;margin:26px auto 34px;padding:14px;border-radius:20px;background:repeating-linear-gradient(93deg,rgba(0,0,0,.16) 0 2px,transparent 2px 9px),linear-gradient(160deg,var(--wood-4),var(--wood-2) 26%,var(--wood-1) 55%,var(--wood-3) 82%,var(--wood-2));box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,226,180,.35)}
-.faceplate{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(900px 420px at 50% -160px,rgba(255,190,110,.13),transparent 65%),linear-gradient(180deg,var(--panel-2),var(--panel) 30%,#131109);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}
-.screw{position:absolute;width:13px;height:13px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#d8d2c4,#8d8674 55%,#55503f);box-shadow:inset 0 -1px 2px rgba(0,0,0,.6)}
-.screw::after{content:"";position:absolute;left:1.5px;right:1.5px;top:50%;height:2px;margin-top:-1px;background:rgba(30,26,18,.85);border-radius:2px;transform:rotate(38deg)}
-.tl{top:12px;left:12px}.tr{top:12px;right:12px}.bl{bottom:12px;left:12px}.br{bottom:12px;right:12px}
-.langbar{position:absolute;top:14px;right:38px;z-index:4;display:flex;gap:6px}
-.langbar button{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-dim);padding:5px 7px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:rgba(20,17,13,.72);filter:grayscale(.65);opacity:.75}
-.langbar button svg{width:28px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:var(--orange-hi);text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,9,8,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1240px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:34px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand img{width:38px;height:38px;border-radius:9px;object-fit:cover}
+.brand b{font-family:var(--fd);text-transform:uppercase;letter-spacing:.26em;font-size:15px}
+.brand b span{color:var(--gold)}
+.nav-links{display:flex;gap:28px;margin-left:auto;font-family:var(--fd);text-transform:uppercase;letter-spacing:.18em;font-size:13px;font-weight:700}
+.nav-links a{color:var(--dim)}.nav-links a:hover{color:var(--orange-hi)}
+.langbar{display:flex;gap:6px}
+.langbar button{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--dim);padding:5px 7px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:rgba(20,17,13,.72);filter:grayscale(.65);opacity:.75}
+.langbar button svg{width:26px;height:18px;border-radius:3px}
 .langbar button:hover{filter:none;opacity:1}
 .langbar button[aria-pressed="true"]{filter:none;opacity:1;border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
-.hero{padding:44px 34px 6px;text-align:center}
-.brand-name{font-family:var(--fd);text-transform:uppercase;letter-spacing:.34em;font-weight:700;font-size:15px;color:var(--cream);margin:0 0 10px}
-.plaque{display:inline-block;padding:16px 44px 14px;border-radius:8px;background:linear-gradient(180deg,#e8e2d2,#c9c0a8 45%,#a99e83 55%,#cfc5ab);color:#241c10;box-shadow:0 3px 10px rgba(0,0,0,.55)}
-.plaque img{width:110px;height:110px;border-radius:12px;object-fit:contain;display:block;margin:0 auto 4px}
-.plaque .name{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(38px,7vw,60px);line-height:1}
-.plaque .sub{font-family:var(--fd);text-transform:uppercase;letter-spacing:.42em;font-size:11px;font-weight:700;margin-top:4px;color:#4c3f28}
-.lead{max-width:640px;margin:22px auto 6px;font-size:19px}.lead strong{color:var(--orange-hi)}
-.meta{color:var(--ink-faint);font-size:14.5px}
-.coffee-btn{display:inline-flex;align-items:center;gap:12px;margin:18px auto 4px;text-decoration:none;font-family:var(--fd);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:20px;padding:16px 34px 14px;border-radius:999px;color:#fff6e8;background:linear-gradient(180deg,var(--orange-hi),var(--orange) 48%,var(--orange-deep) 52%,#96490f);box-shadow:0 5px 0 #5e2d07,0 14px 28px rgba(224,123,42,.35)}
-.coffee-btn svg{width:30px;height:30px}
-.keys{display:flex;height:34px;margin:30px 0 0;border-top:3px solid #7a1f1f}
+/* HERO */
+.hero{position:relative;padding:150px 0 0;text-align:center;background:radial-gradient(1100px 560px at 50% -80px,rgba(255,176,84,.22),transparent 62%),linear-gradient(180deg,#171208,var(--bg) 72%)}
+.hero .kicker{font-family:var(--fd);text-transform:uppercase;letter-spacing:.5em;font-size:13px;font-weight:700;color:var(--gold)}
+.hero h1{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(56px,10vw,124px);line-height:.98;margin:14px 0 6px;color:var(--cream);text-shadow:0 18px 50px rgba(0,0,0,.7)}
+.hero h1 span{color:var(--orange-hi)}
+.hero .lead{max-width:680px;margin:18px auto 8px;font-size:20px;color:var(--dim)}
+.hero .lead strong{color:var(--ink)}
+.meta{color:var(--faint);font-size:14.5px;letter-spacing:.06em}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:28px 0 10px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--fd);text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:16px;padding:15px 32px;border-radius:999px;color:#fff6e8;background:linear-gradient(180deg,var(--orange-hi),var(--orange) 48%,#b35a17 52%,#96490f);box-shadow:0 5px 0 #5e2d07,0 16px 34px rgba(224,123,42,.32);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:24px;height:24px}
+.btn.ghost{background:rgba(20,17,13,.6);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero-shot{margin:46px auto 0;max-width:1080px;padding:0 28px;position:relative}
+.hero-shot img{width:100%;border-radius:16px 16px 0 0;box-shadow:0 -10px 80px rgba(224,123,42,.25),0 40px 90px rgba(0,0,0,.8);border:1px solid var(--line);border-bottom:0}
+.hero-shot::after{content:"";position:absolute;inset:auto 28px 0 28px;height:110px;background:linear-gradient(180deg,transparent,var(--bg))}
+.keys{display:flex;height:30px;border-top:3px solid #7a1f1f}
 .keys i{flex:1;background:linear-gradient(180deg,#f6efdd,#ddd2b8);border-right:1px solid #b6a888;position:relative}
 .keys i.b::after{content:"";position:absolute;top:0;right:-32%;width:64%;height:60%;z-index:2;background:linear-gradient(180deg,#3a362e,#141210);border-radius:0 0 3px 3px}
-section{padding:38px 34px 8px}
-.section-label{display:flex;align-items:center;gap:16px;margin:0 0 22px;font-family:var(--fd);text-transform:uppercase;letter-spacing:.32em;font-size:14px;font-weight:700;color:var(--cream)}
-.section-label::before,.section-label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}
-.section-label::after{background:linear-gradient(90deg,var(--line),transparent)}
-.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-.tabs button{font-family:var(--fd);text-transform:uppercase;letter-spacing:.18em;font-weight:700;font-size:16px;padding:12px 26px;border-radius:999px;cursor:pointer;color:var(--ink-dim);border:1px solid var(--line);background:rgba(20,17,13,.7)}
-.tabs button[aria-selected="true"]{color:#fff6e8;background:linear-gradient(180deg,var(--orange-hi),var(--orange-deep));border-color:var(--orange);box-shadow:0 4px 0 #5e2d07}
-.panel{display:none}.panel.on{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
-.card h3{margin:0 0 4px;font-family:Georgia,serif;font-style:italic;font-size:30px;color:var(--cream)}
-.card .tag{font-family:var(--fd);text-transform:uppercase;letter-spacing:.24em;font-size:11px;font-weight:700;color:var(--orange-hi)}
-.card p{color:var(--ink-dim);margin:10px 0 16px}
-.btn{display:inline-block;text-decoration:none;font-family:var(--fd);text-transform:uppercase;letter-spacing:.14em;font-weight:700;padding:11px 22px;border-radius:999px;color:#fff6e8;background:linear-gradient(180deg,var(--orange-hi),var(--orange-deep));box-shadow:0 4px 0 #5e2d07;margin:0 8px 8px 0}
-.btn.ghost{background:transparent;color:var(--ink-dim);border:1px solid var(--line);box-shadow:none}
-.soon{color:var(--ink-faint);font-style:italic}
-#apoio{scroll-margin-top:20px;text-align:center}
-#apoio img.qr{width:200px;height:200px;background:#fff;padding:8px;border-radius:12px}
-.qrs{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
-footer{padding:36px 34px 40px;text-align:center;color:var(--ink-faint);font-size:14px}
-footer a{color:var(--ink-dim);margin:0 10px;text-decoration:none;font-family:var(--fd);text-transform:uppercase;letter-spacing:.2em;font-size:12.5px;font-weight:700}
-@media(max-width:640px){section{padding:30px 18px 4px}.cabinet{margin:12px 8px 22px;padding:9px}.langbar{right:34px;top:10px}.langbar button svg{width:24px;height:17px}}
+/* SECTIONS */
+section{padding:96px 0 20px}
+.cat-head{text-align:center;margin-bottom:14px}
+.cat-head .kicker{font-family:var(--fd);text-transform:uppercase;letter-spacing:.44em;font-size:13px;font-weight:700;color:var(--gold)}
+.cat-head h2{font-family:var(--fd);text-transform:uppercase;letter-spacing:.1em;font-size:clamp(34px,5vw,54px);margin:8px 0 4px;color:var(--cream)}
+.cat-head p{color:var(--dim);max-width:640px;margin:0 auto}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:34px 0 8px}
+.tabs button{font-family:var(--fd);text-transform:uppercase;letter-spacing:.18em;font-weight:700;font-size:15px;padding:12px 28px;border-radius:999px;cursor:pointer;color:var(--dim);border:1px solid var(--line);background:var(--panel)}
+.tabs button[aria-selected="true"]{color:#fff6e8;background:linear-gradient(180deg,var(--orange-hi),#b35a17);border-color:var(--orange);box-shadow:0 4px 0 #5e2d07}
+.panel{display:none}.panel.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.product{margin-top:44px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,var(--panel),var(--bg2));box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.product .shot{position:relative}
+.product .shot img{width:100%;aspect-ratio:16/8.4;object-fit:cover}
+.product .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(10,9,8,.88))}
+.shot-title{position:absolute;left:38px;bottom:24px;z-index:2}
+.shot-title .tag{font-family:var(--fd);text-transform:uppercase;letter-spacing:.34em;font-size:12px;font-weight:700;color:var(--orange-hi)}
+.shot-title h3{font-family:Georgia,serif;font-style:italic;font-size:clamp(40px,6vw,68px);line-height:1;margin:4px 0;color:#fff}
+.shot-title p{margin:0;color:var(--dim);max-width:560px}
+.product-body{padding:34px 38px 38px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:6px 0 30px}
+.feat{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(255,255,255,.025)}
+.feat b{display:block;font-family:var(--fd);text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--gold);margin-bottom:5px}
+.feat span{color:var(--dim);font-size:15px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{padding:10px 14px;font-size:13.5px;color:var(--faint);background:var(--panel)}
+/* AUDIO */
+.listen{font-family:var(--fd);text-transform:uppercase;letter-spacing:.3em;font-size:13px;font-weight:700;color:var(--gold);margin:0 0 14px}
+.track{display:flex;align-items:center;gap:16px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+.track.playing{border-color:var(--orange);background:rgba(224,123,42,.07)}
+.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;color:#fff6e8;background:linear-gradient(180deg,var(--orange-hi),#b35a17);box-shadow:0 4px 0 #5e2d07;font-size:17px}
+.track .tinfo{min-width:170px}
+.track .tinfo b{display:block;color:var(--ink);font-size:16px}
+.track .tinfo span{color:var(--faint);font-size:13px}
+.wave{flex:1;display:flex;align-items:center;gap:2.5px;height:36px;overflow:hidden}
+.wave i{flex:1;background:#4a3d28;border-radius:2px;min-height:4px}
+.track.playing .wave i{background:var(--orange)}
+.progress{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--orange-hi)}
+.dl-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.specs{color:var(--faint);font-size:14px;margin-left:auto}
+.soon-card{margin-top:22px;border:1px dashed var(--line);border-radius:22px;padding:38px;text-align:center;color:var(--faint)}
+.soon-card h3{font-family:Georgia,serif;font-style:italic;color:var(--dim);font-size:30px;margin:0 0 6px}
+/* SUPPORT */
+#apoio{text-align:center;padding-bottom:70px}
+#apoio img.qr{width:210px;height:210px;background:#fff;padding:9px;border-radius:14px;margin:0 auto}
+.qrs{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.qrs p{font-family:var(--fd);text-transform:uppercase;letter-spacing:.3em;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:44px 0 54px;text-align:center;color:var(--faint);font-size:14px;background:var(--bg2)}
+footer img{width:54px;height:54px;border-radius:12px;margin:0 auto 12px;object-fit:cover}
+footer a{color:var(--dim);margin:0 12px;font-family:var(--fd);text-transform:uppercase;letter-spacing:.2em;font-size:12.5px;font-weight:700}
+@media(max-width:760px){.nav-links{display:none}.gallery{grid-template-columns:1fr}.product-body{padding:24px 20px}.shot-title{left:20px}.track .tinfo{min-width:120px}.specs{margin-left:0}}
 </style>
 </head>
 <body>
-<div class="cabinet"><div class="faceplate">
-<span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
-<nav class="langbar" aria-label="Idioma / Language / Idioma">
+<nav><div class="nav-in">
+<a class="brand" href="#"><img data-img="logo" alt="Yaguareté Audio"><b>Yaguareté <span>Audio</span></b></a>
+<div class="nav-links">
+<a href="#plugins" data-i="navPlugins"></a><a href="#panel-drums" data-tab-link="drums">OpenDrums</a><a href="#panel-keys" data-tab-link="keys">OpenKeys</a><a href="#panel-utils" data-tab-link="utils" data-i="utilsTab"></a><a href="#apoio" data-i="navSupport"></a>
+</div>
+<div class="langbar" aria-label="Idioma / Language / Idioma">
 <button type="button" data-lang="pt" aria-pressed="true" title="Português"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#009739"/><polygon points="14,2.5 25,10 14,17.5 3,10" fill="#fedf00"/><circle cx="14" cy="10" r="4" fill="#012169"/><path d="M10.2 8.4 Q14 11.4 17.8 11.2" stroke="#fff" stroke-width="1.1" fill="none"/></svg>BR</button>
 <button type="button" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="28" height="1.54"/><rect y="3.08" width="28" height="1.54"/><rect y="6.15" width="28" height="1.54"/><rect y="9.23" width="28" height="1.54"/><rect y="12.31" width="28" height="1.54"/><rect y="15.38" width="28" height="1.54"/><rect y="18.46" width="28" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".8"/><circle cx="5" cy="2" r=".8"/><circle cx="8" cy="2" r=".8"/><circle cx="11" cy="2" r=".8"/><circle cx="3.5" cy="4.4" r=".8"/><circle cx="6.5" cy="4.4" r=".8"/><circle cx="9.5" cy="4.4" r=".8"/><circle cx="2" cy="6.8" r=".8"/><circle cx="5" cy="6.8" r=".8"/><circle cx="8" cy="6.8" r=".8"/><circle cx="11" cy="6.8" r=".8"/><circle cx="3.5" cy="9.2" r=".8"/><circle cx="6.5" cy="9.2" r=".8"/><circle cx="9.5" cy="9.2" r=".8"/></g></svg>US</button>
 <button type="button" data-lang="es" aria-pressed="false" title="Español"><svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#aa151b"/><rect y="5" width="28" height="10" fill="#f1bf00"/><rect x="6" y="7.5" width="3.4" height="5" rx=".6" fill="#aa151b"/><rect x="6.8" y="8.3" width="1.8" height="2" fill="#f1bf00"/></svg>ES</button>
-</nav>
+</div>
+</div></nav>
 
 <header class="hero">
-<p class="brand-name">Yaguareté Audio</p>
-<div class="plaque">
-<img src="https://gabrielmirandafigueiredo.github.io/Mr-M-VST3/logo/logo-opcao1.svg?v=2" alt="Yaguareté Audio">
-<div class="name">Yaguareté</div>
-<div class="sub">Audio</div>
-</div>
+<div class="wrap">
+<p class="kicker">Yaguareté Audio</p>
+<h1 data-i="heroTitle"></h1>
 <p class="lead" data-i="lead"></p>
 <p class="meta" data-i="meta"></p>
-<p><a class="coffee-btn" href="#apoio"><svg viewBox="0 0 48 48"><path d="M8 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 28z" fill="#fff6e8"/><path d="M34 20h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#fff6e8" stroke-width="3.5"/><ellipse cx="21" cy="18" rx="13" ry="2.6" fill="#5a3418"/><path d="M16 12c0-3 3-3 3-6M24 12c0-3 3-3 3-6" fill="none" stroke="#fff6e8" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><path d="M7 42h30" stroke="#fff6e8" stroke-width="3" stroke-linecap="round"/></svg><span data-i="coffee"></span></a></p>
+<div class="cta-row">
+<a class="btn" href="#plugins" data-i="ctaPlugins"></a>
+<a class="btn ghost" href="#apoio"><svg viewBox="0 0 48 48"><path d="M8 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 28z" fill="#fff6e8"/><path d="M34 20h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#fff6e8" stroke-width="3.5"/><ellipse cx="21" cy="18" rx="13" ry="2.6" fill="#5a3418"/><path d="M16 12c0-3 3-3 3-6M24 12c0-3 3-3 3-6" fill="none" stroke="#fff6e8" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><path d="M7 42h30" stroke="#fff6e8" stroke-width="3" stroke-linecap="round"/></svg><span data-i="coffee"></span></a>
+</div>
+</div>
+<div class="hero-shot"><img data-img="mrm-hero" alt="Mr. M — sintetizador Yaguareté Audio"></div>
 </header>
 <div class="keys" aria-hidden="true"><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i></div>
 
-<section id="plugins">
-<h2 class="section-label" data-i="plugins"></h2>
+<section id="plugins"><div class="wrap">
+<div class="cat-head"><p class="kicker" data-i="pluginsKicker"></p><h2 data-i="plugins"></h2><p data-i="pluginsSub"></p></div>
 <div class="tabs" role="tablist">
 <button role="tab" data-tab="drums" aria-selected="true">OpenDrums</button>
 <button role="tab" data-tab="keys" aria-selected="false">OpenKeys</button>
 <button role="tab" data-tab="utils" aria-selected="false" data-i="utilsTab"></button>
 </div>
 
-<div class="panel on" id="panel-drums"><div class="cards">
-<article class="card"><span class="tag" data-i="drumsTag"></span><h3>OpenDrums</h3><p data-i="drumsDesc"></p>
-<a class="btn" href="https://gabrielmirandafigueiredo.github.io/OpenDrums/" data-i="download"></a>
-<a class="btn ghost" href="https://github.com/GabrielMirandaFigueiredo/OpenDrums">GitHub</a></article>
-</div></div>
-
-<div class="panel" id="panel-keys"><div class="cards">
-<article class="card"><span class="tag" data-i="keysTag"></span><h3>Mr. M</h3><p data-i="mrmDesc"></p>
-<a class="btn" href="https://gabrielmirandafigueiredo.github.io/Mr-M-VST3/" data-i="download"></a>
-<a class="btn ghost" href="https://github.com/GabrielMirandaFigueiredo/Mr-M-VST3">GitHub</a></article>
-<article class="card"><span class="tag">OpenKeys</span><h3 data-i="soonTitle"></h3><p class="soon" data-i="soonDesc"></p></article>
-</div></div>
-
-<div class="panel" id="panel-utils"><div class="cards">
-<article class="card"><span class="tag" data-i="utilsTag"></span><h3>LimpaTudo</h3><p data-i="limpaDesc"></p>
-<a class="btn ghost" href="https://github.com/GabrielMirandaFigueiredo/LimpaTudo">GitHub</a></article>
-</div></div>
-</section>
-
-<section id="apoio">
-<h2 class="section-label" data-i="support"></h2>
-<p data-i="supportText"></p>
-<div class="qrs">
-<div><p><strong>Pix</strong></p><img class="qr" src="https://gabrielmirandafigueiredo.github.io/Mr-M-VST3/images/pix-qr.svg" alt="QR Pix"></div>
-<div><p><strong>Revolut</strong></p><a href="https://revolut.me/gabrielmfigueiredo"><img class="qr" src="https://gabrielmirandafigueiredo.github.io/Mr-M-VST3/images/revolut-qr.svg" alt="QR Revolut"></a></div>
+<!-- OPEN DRUMS -->
+<div class="panel on" id="panel-drums">
+<article class="product">
+<div class="shot"><img data-img="drums-hero" alt="OpenDrums — kit 3D na sala grande">
+<div class="shot-title"><span class="tag" data-i="drumsTag"></span><h3>OpenDrums</h3><p data-i="drumsDesc"></p></div></div>
+<div class="product-body">
+<div class="feats">
+<div class="feat"><b data-i="dF1t"></b><span data-i="dF1"></span></div>
+<div class="feat"><b data-i="dF2t"></b><span data-i="dF2"></span></div>
+<div class="feat"><b data-i="dF3t"></b><span data-i="dF3"></span></div>
+<div class="feat"><b data-i="dF4t"></b><span data-i="dF4"></span></div>
 </div>
-</section>
+<div class="gallery">
+<figure><img data-img="drums-mixer" alt="Mixer do OpenDrums"><figcaption data-i="dCap1"></figcaption></figure>
+<figure><img data-img="drums-kits" alt="Kits do OpenDrums"><figcaption data-i="dCap2"></figcaption></figure>
+<figure><img data-img="drums-grooves" alt="Grooves do OpenDrums"><figcaption data-i="dCap3"></figcaption></figure>
+<figure><img data-img="drums-hero" alt="Sala grande do OpenDrums"><figcaption data-i="dCap4"></figcaption></figure>
+</div>
+<p class="listen" data-i="listen"></p>
+<div class="track" data-audio="drums-studio"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b>Studio</b><span data-i="dT1"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="track" data-audio="drums-arena"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b>Arena</b><span data-i="dT2"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="track" data-audio="drums-jazz"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b>Jazz</b><span data-i="dT3"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="track" data-audio="drums-metal"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b>Metal</b><span data-i="dT4"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="dl-row">
+<a class="btn" href="https://gabrielmirandafigueiredo.github.io/OpenDrums/" data-i="download"></a>
+<a class="btn ghost" href="https://github.com/GabrielMirandaFigueiredo/OpenDrums">GitHub</a>
+<span class="specs" data-i="specs"></span>
+</div>
+</div></article>
+</div>
+
+<!-- OPEN KEYS -->
+<div class="panel" id="panel-keys">
+<article class="product">
+<div class="shot"><img data-img="mrm-hero" alt="Mr. M — painel completo">
+<div class="shot-title"><span class="tag" data-i="keysTag"></span><h3>Mr. M</h3><p data-i="mrmDesc"></p></div></div>
+<div class="product-body">
+<div class="feats">
+<div class="feat"><b data-i="mF1t"></b><span data-i="mF1"></span></div>
+<div class="feat"><b data-i="mF2t"></b><span data-i="mF2"></span></div>
+<div class="feat"><b data-i="mF3t"></b><span data-i="mF3"></span></div>
+<div class="feat"><b data-i="mF4t"></b><span data-i="mF4"></span></div>
+</div>
+<div class="gallery">
+<figure><img data-img="mrm-hero" alt="Painel do Mr. M"><figcaption data-i="mCap1"></figcaption></figure>
+<figure><img data-img="mrm-settings" alt="Settings e MIDI Learn do Mr. M"><figcaption data-i="mCap2"></figcaption></figure>
+</div>
+<p class="listen" data-i="listen"></p>
+<div class="track" data-audio="mrm-baixo"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b data-i="mT1t"></b><span data-i="mT1"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="track" data-audio="mrm-lead"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b data-i="mT2t"></b><span data-i="mT2"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="track" data-audio="mrm-poly"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b data-i="mT3t"></b><span data-i="mT3"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="track" data-audio="mrm-unison"><button class="play" aria-label="Play">▶</button><div class="tinfo"><b data-i="mT4t"></b><span data-i="mT4"></span><div class="progress"><i></i></div></div><div class="wave"></div></div>
+<div class="dl-row">
+<a class="btn" href="https://gabrielmirandafigueiredo.github.io/Mr-M-VST3/" data-i="download"></a>
+<a class="btn ghost" href="https://github.com/GabrielMirandaFigueiredo/Mr-M-VST3">GitHub</a>
+<span class="specs" data-i="specs"></span>
+</div>
+</div></article>
+<div class="soon-card"><h3 data-i="soonTitle"></h3><p data-i="soonDesc"></p></div>
+</div>
+
+<!-- UTILITÁRIOS -->
+<div class="panel" id="panel-utils">
+<article class="product">
+<div class="shot"><img data-img="limpa" alt="LimpaTudo — utilitário Yaguareté Audio">
+<div class="shot-title"><span class="tag" data-i="utilsTag"></span><h3>LimpaTudo</h3><p data-i="limpaDesc"></p></div></div>
+<div class="product-body">
+<div class="feats">
+<div class="feat"><b data-i="lF1t"></b><span data-i="lF1"></span></div>
+<div class="feat"><b data-i="lF2t"></b><span data-i="lF2"></span></div>
+<div class="feat"><b data-i="lF3t"></b><span data-i="lF3"></span></div>
+</div>
+<div class="dl-row">
+<a class="btn ghost" href="https://github.com/GabrielMirandaFigueiredo/LimpaTudo">GitHub</a>
+<span class="specs" data-i="specs"></span>
+</div>
+</div></article>
+</div>
+</div></section>
+
+<section id="apoio"><div class="wrap">
+<div class="cat-head"><p class="kicker">Yaguareté Audio</p><h2 data-i="support"></h2><p data-i="supportText"></p></div>
+<div class="cta-row"><a class="btn" href="#apoio"><svg viewBox="0 0 48 48"><path d="M8 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 28z" fill="#fff6e8"/><path d="M34 20h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#fff6e8" stroke-width="3.5"/><ellipse cx="21" cy="18" rx="13" ry="2.6" fill="#5a3418"/><path d="M16 12c0-3 3-3 3-6M24 12c0-3 3-3 3-6" fill="none" stroke="#fff6e8" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><path d="M7 42h30" stroke="#fff6e8" stroke-width="3" stroke-linecap="round"/></svg><span data-i="coffee"></span></a></div>
+<div class="qrs">
+<div><p>Pix</p><img class="qr" src="https://gabrielmirandafigueiredo.github.io/Mr-M-VST3/images/pix-qr.svg" alt="QR Pix"></div>
+<div><p>Revolut</p><a href="https://revolut.me/gabrielmfigueiredo"><img class="qr" src="https://gabrielmirandafigueiredo.github.io/Mr-M-VST3/images/revolut-qr.svg" alt="QR Revolut"></a></div>
+</div>
+</div></section>
 
 <footer>
-<p><a href="https://github.com/GabrielMirandaFigueiredo">GitHub</a></p>
+<img data-img="logo" alt="Yaguareté Audio">
+<p><a href="https://github.com/GabrielMirandaFigueiredo">GitHub</a><a href="#plugins" data-i="navPlugins"></a><a href="#apoio" data-i="navSupport"></a></p>
 <p data-i="footer"></p>
 </footer>
-</div></div>
+
+<script src="assets-img.js"></script>
+<script src="assets-audio.js"></script>
 <script>
+document.querySelectorAll("[data-img]").forEach(e=>{const b=window.YA_IMG[e.dataset.img];if(b)e.src="data:image/jpeg;base64,"+b});
+document.querySelectorAll(".wave").forEach((w,i)=>{let s=i*7+3;for(let j=0;j<56;j++){s=(s*9301+49297)%233280;const h=6+Math.round(28*Math.abs(Math.sin(j*.55+s)));const bar=document.createElement("i");bar.style.height=h+"px";w.appendChild(bar)}});
+let cur=null,curBtn=null,curTrack=null;
+document.querySelectorAll(".track").forEach(tr=>{
+ const btn=tr.querySelector(".play"),bar=tr.querySelector(".progress i");
+ btn.onclick=()=>{
+  if(curTrack===tr&&cur&&!cur.paused){cur.pause();btn.textContent="▶";tr.classList.remove("playing");return}
+  if(cur){cur.pause();if(curBtn)curBtn.textContent="▶";if(curTrack)curTrack.classList.remove("playing")}
+  if(!tr._audio){tr._audio=new Audio("data:audio/mpeg;base64,"+window.YA_AUD[tr.dataset.audio]);
+   tr._audio.ontimeupdate=()=>{if(tr._audio.duration)bar.style.width=(100*tr._audio.currentTime/tr._audio.duration)+"%"};
+   tr._audio.onended=()=>{btn.textContent="▶";tr.classList.remove("playing");bar.style.width="0"}}
+  cur=tr._audio;curBtn=btn;curTrack=tr;cur.play();btn.textContent="❚❚";tr.classList.add("playing");
+ }});
+function showTab(t){document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t));
+document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+t))}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll("[data-tab-link]").forEach(a=>a.addEventListener("click",()=>showTab(a.dataset.tabLink)));
 const T={
-pt:{lead:"Plugins <strong>gratuitos</strong> de bateria, teclados, pianos e sintetizadores famosos — feitos à mão, um por um.",meta:"Grátis · Sem conta · Windows, Mac e Linux",coffee:"Me pague um café",plugins:"Plugins",utilsTab:"Utilitários",drumsTag:"Bateria",drumsDesc:"Bateria acústica com kits gravados, salas e reverbs — o kit 3D atrás do som.",keysTag:"Sintetizador",mrmDesc:"O som dos clássicos analógicos de 3 osciladores dos anos 70, refeito do zero. Mono, Poly, Unison e reverb de mola.",soonTitle:"Em breve",soonDesc:"Novos teclados, pianos e sintetizadores famosos chegando ao OpenKeys.",utilsTag:"Utilitário",limpaDesc:"Limpeza de ruído para voz e violão — ferramenta de áudio, sem ser instrumento.",download:"Download",support:"Apoie",supportText:"Os plugins são gratuitos. Se eles te ajudarem, um café mantém a onça acordada:",footer:"Yaguareté Audio — plugins gratuitos, feitos no Brasil."},
-en:{lead:"<strong>Free</strong> drum, keyboard, piano and famous-synthesizer plugins — handmade, one by one.",meta:"Free · No account · Windows, Mac and Linux",coffee:"Buy me a coffee",plugins:"Plugins",utilsTab:"Utilities",drumsTag:"Drums",drumsDesc:"Acoustic drums with recorded kits, rooms and reverbs — a 3D kit behind the sound.",keysTag:"Synthesizer",mrmDesc:"The sound of the classic 3-oscillator analog synths of the 70s, rebuilt from scratch. Mono, Poly, Unison and spring reverb.",soonTitle:"Coming soon",soonDesc:"New keyboards, pianos and famous synthesizers coming to OpenKeys.",utilsTag:"Utility",limpaDesc:"Noise cleanup for voice and guitar — an audio tool, not an instrument.",download:"Download",support:"Support",supportText:"The plugins are free. If they help you, a coffee keeps the jaguar awake:",footer:"Yaguareté Audio — free plugins, made in Brazil."},
-es:{lead:"Plugins <strong>gratuitos</strong> de batería, teclados, pianos y sintetizadores famosos — hechos a mano, uno por uno.",meta:"Gratis · Sin cuenta · Windows, Mac y Linux",coffee:"Me pague un café",plugins:"Plugins",utilsTab:"Utilidades",drumsTag:"Batería",drumsDesc:"Batería acústica con kits grabados, salas y reverbs — un kit 3D detrás del sonido.",keysTag:"Sintetizador",mrmDesc:"El sonido de los clásicos analógicos de 3 osciladores de los años 70, rehecho desde cero. Mono, Poly, Unison y reverb de muelles.",soonTitle:"Muy pronto",soonDesc:"Nuevos teclados, pianos y sintetizadores famosos llegando a OpenKeys.",utilsTag:"Utilidad",limpaDesc:"Limpieza de ruido para voz y guitarra — una herramienta de audio, no un instrumento.",download:"Descargar",support:"Apoya",supportText:"Los plugins son gratuitos. Si te ayudan, un café mantiene despierto al yaguareté:",footer:"Yaguareté Audio — plugins gratuitos, hechos en Brasil."}};
+pt:{navPlugins:"Plugins",navSupport:"Apoie",utilsTab:"Utilitários",heroTitle:"O som dos <span>clássicos</span>,<br>de graça.",lead:"Plugins <strong>gratuitos</strong> de bateria, teclados, pianos e sintetizadores famosos — refeitos à mão, um por um, com o visual e o som dos equipamentos originais.",meta:"Grátis · Sem conta · Windows, Mac e Linux · VST3 + Standalone",coffee:"Me pague um café",ctaPlugins:"Ver plugins",pluginsKicker:"Catálogo",plugins:"Plugins",pluginsSub:"Três famílias, um padrão: o instrumento na sua frente, como no estúdio.",listen:"Ouça",download:"Download grátis",specs:"VST3 + Standalone · Windows / Mac / Linux",
+drumsTag:"OpenDrums · Bateria",drumsDesc:"Bateria acústica com kits gravados, salas que mudam com o reverb e um kit 3D fotorrealista atrás do som.",
+dF1t:"11 kits",dF1:"Studio, Arena, Jazz, Metal, Vintage, Garage e mais — com bleed e streaming leve.",dF2t:"Salas reais",dF2:"O cenário muda com o reverb: sala grande, teatro, garagem, igreja e mais.",dF3t:"Mixer SSL",dF3:"Mixer fotorrealista por peça, com microfones C414 e SM57 no kit.",dF4t:"Grooves",dF4:"Grooves humanizados sincronizados com a DAW e browser lateral de kits.",
+dCap1:"Mixer por peça, padrão de console clássico",dCap2:"Kits gravados, do jazz ao metal extremo",dCap3:"Grooves e browser lateral",dCap4:"Sala grande: o cenário acompanha o reverb",
+dT1:"Kit Studio, groove seco",dT2:"Kit Arena, sala grande",dT3:"Kit Jazz, vassourinhas e ride",dT4:"Kit Metal, peso e ataque",
+keysTag:"OpenKeys · Sintetizador",mrmDesc:"O som dos clássicos analógicos de 3 osciladores dos anos 70, refeito do zero — madeira, plaqueta e onça em madrepérola.",
+mF1t:"Motor fiel",mF1:"3 osciladores, filtro ladder que auto-oscila, glide, drift e saturação do mixer.",mF2t:"Mono · Poly · Unison",mF2:"Do lead monofônico clássico a acordes de 8 vozes e unison gordo.",mF3t:"130 presets",mF3:"Baixos, leads, pads, arps e FX inspirados nos discos que fizeram história.",mF4t:"MIDI Learn",mF4:"Settings completo, pitch range editável e reverb de mola de 4 molas.",
+mCap1:"Painel idêntico ao original, com acréscimos aprovados",mCap2:"Settings: MIDI CCs, pitch range e qualidade",
+mT1t:"Baixo funk",mT1:"Mono, filtro com mordida",mT2t:"Lead com glide",mT2:"O clássico solo analógico",mT3t:"Acordes Poly",mT3:"8 vozes com reverb de mola",mT4t:"Lead Unison",mT4:"4 vozes desafinadas, parede de som",
+soonTitle:"Em breve no OpenKeys",soonDesc:"Novos teclados, pianos e sintetizadores famosos, um plugin por instrumento, com o mesmo núcleo e o mesmo capricho visual.",
+utilsTag:"Utilitários",limpaDesc:"Limpeza de ruído para voz e violão — ferramenta de áudio, sem ser instrumento.",
+lF1t:"Voz e violão",lF1:"Aprende o ruído do ambiente e limpa sem matar o timbre.",lF2t:"Tempo real",lF2:"Pensado para gravar e mixar sem latência perceptível.",lF3t:"Visual Yaguareté",lF3:"Tema escuro fotorrealista, no padrão da casa.",
+support:"Apoie",supportText:"Os plugins são gratuitos. Se eles te ajudarem, um café mantém a onça acordada:",footer:"Yaguareté Audio — plugins gratuitos, feitos no Brasil."},
+en:{navPlugins:"Plugins",navSupport:"Support",utilsTab:"Utilities",heroTitle:"The sound of the <span>classics</span>,<br>for free.",lead:"<strong>Free</strong> drum, keyboard, piano and famous-synthesizer plugins — handmade, one by one, with the look and sound of the original gear.",meta:"Free · No account · Windows, Mac and Linux · VST3 + Standalone",coffee:"Buy me a coffee",ctaPlugins:"Browse plugins",pluginsKicker:"Catalog",plugins:"Plugins",pluginsSub:"Three families, one standard: the instrument in front of you, like in the studio.",listen:"Listen",download:"Free download",specs:"VST3 + Standalone · Windows / Mac / Linux",
+drumsTag:"OpenDrums · Drums",drumsDesc:"Acoustic drums with recorded kits, rooms that change with the reverb and a photorealistic 3D kit behind the sound.",
+dF1t:"11 kits",dF1:"Studio, Arena, Jazz, Metal, Vintage, Garage and more — with bleed and light streaming.",dF2t:"Real rooms",dF2:"The scenery changes with the reverb: big room, theater, garage, church and more.",dF3t:"SSL mixer",dF3:"Photorealistic per-piece mixer, with C414 and SM57 mics on the kit.",dF4t:"Grooves",dF4:"Humanized grooves synced to your DAW and a side kit browser.",
+dCap1:"Per-piece mixer, classic console standard",dCap2:"Recorded kits, from jazz to extreme metal",dCap3:"Grooves and side browser",dCap4:"Big room: the scenery follows the reverb",
+dT1:"Studio kit, dry groove",dT2:"Arena kit, big room",dT3:"Jazz kit, brushes and ride",dT4:"Metal kit, weight and attack",
+keysTag:"OpenKeys · Synthesizer",mrmDesc:"The sound of the classic 3-oscillator analog synths of the 70s, rebuilt from scratch — wood, badge and a mother-of-pearl jaguar.",
+mF1t:"Faithful engine",mF1:"3 oscillators, self-oscillating ladder filter, glide, drift and mixer saturation.",mF2t:"Mono · Poly · Unison",mF2:"From the classic mono lead to 8-voice chords and fat unison.",mF3t:"130 presets",mF3:"Basses, leads, pads, arps and FX inspired by the records that made history.",mF4t:"MIDI Learn",mF4:"Full Settings, editable pitch range and a 4-spring reverb.",
+mCap1:"Panel identical to the original, with approved additions",mCap2:"Settings: MIDI CCs, pitch range and quality",
+mT1t:"Funk bass",mT1:"Mono, filter with bite",mT2t:"Glide lead",mT2:"The classic analog solo",mT3t:"Poly chords",mT3:"8 voices with spring reverb",mT4t:"Unison lead",mT4:"4 detuned voices, wall of sound",
+soonTitle:"Coming soon to OpenKeys",soonDesc:"New keyboards, pianos and famous synthesizers, one plugin per instrument, same core, same visual care.",
+utilsTag:"Utilities",limpaDesc:"Noise cleanup for voice and guitar — an audio tool, not an instrument.",
+lF1t:"Voice and guitar",lF1:"Learns the room noise and cleans without killing the tone.",lF2t:"Real time",lF2:"Built for recording and mixing with no perceptible latency.",lF3t:"Yaguareté look",lF3:"Dark photorealistic theme, house standard.",
+support:"Support",supportText:"The plugins are free. If they help you, a coffee keeps the jaguar awake:",footer:"Yaguareté Audio — free plugins, made in Brazil."},
+es:{navPlugins:"Plugins",navSupport:"Apoya",utilsTab:"Utilidades",heroTitle:"El sonido de los <span>clásicos</span>,<br>gratis.",lead:"Plugins <strong>gratuitos</strong> de batería, teclados, pianos y sintetizadores famosos — hechos a mano, uno por uno, con el visual y el sonido de los equipos originales.",meta:"Gratis · Sin cuenta · Windows, Mac y Linux · VST3 + Standalone",coffee:"Me pague un café",ctaPlugins:"Ver plugins",pluginsKicker:"Catálogo",plugins:"Plugins",pluginsSub:"Tres familias, un estándar: el instrumento frente a ti, como en el estudio.",listen:"Escucha",download:"Descarga gratis",specs:"VST3 + Standalone · Windows / Mac / Linux",
+drumsTag:"OpenDrums · Batería",drumsDesc:"Batería acústica con kits grabados, salas que cambian con el reverb y un kit 3D fotorrealista detrás del sonido.",
+dF1t:"11 kits",dF1:"Studio, Arena, Jazz, Metal, Vintage, Garage y más — con bleed y streaming ligero.",dF2t:"Salas reales",dF2:"El escenario cambia con el reverb: sala grande, teatro, garaje, iglesia y más.",dF3t:"Mixer SSL",dF3:"Mixer fotorrealista por pieza, con micrófonos C414 y SM57 en el kit.",dF4t:"Grooves",dF4:"Grooves humanizados sincronizados con la DAW y navegador lateral de kits.",
+dCap1:"Mixer por pieza, estándar de consola clásica",dCap2:"Kits grabados, del jazz al metal extremo",dCap3:"Grooves y navegador lateral",dCap4:"Sala grande: el escenario acompaña el reverb",
+dT1:"Kit Studio, groove seco",dT2:"Kit Arena, sala grande",dT3:"Kit Jazz, escobillas y ride",dT4:"Kit Metal, peso y ataque",
+keysTag:"OpenKeys · Sintetizador",mrmDesc:"El sonido de los clásicos analógicos de 3 osciladores de los años 70, rehecho desde cero — madera, placa y yaguareté en nácar.",
+mF1t:"Motor fiel",mF1:"3 osciladores, filtro ladder que auto-oscila, glide, drift y saturación del mixer.",mF2t:"Mono · Poly · Unison",mF2:"Del lead monofónico clásico a acordes de 8 voces y unison grueso.",mF3t:"130 presets",mF3:"Bajos, leads, pads, arps y FX inspirados en los discos que hicieron historia.",mF4t:"MIDI Learn",mF4:"Settings completo, pitch range editable y reverb de muelles de 4 muelles.",
+mCap1:"Panel idéntico al original, con añadidos aprobados",mCap2:"Settings: MIDI CCs, pitch range y calidad",
+mT1t:"Bajo funk",mT1:"Mono, filtro con mordida",mT2t:"Lead con glide",mT2:"El clásico solo analógico",mT3t:"Acordes Poly",mT3:"8 voces con reverb de muelles",mT4t:"Lead Unison",mT4:"4 voces desafinadas, pared de sonido",
+soonTitle:"Muy pronto en OpenKeys",soonDesc:"Nuevos teclados, pianos y sintetizadores famosos, un plugin por instrumento, mismo núcleo, mismo cuidado visual.",
+utilsTag:"Utilidades",limpaDesc:"Limpieza de ruido para voz y guitarra — una herramienta de audio, no un instrumento.",
+lF1t:"Voz y guitarra",lF1:"Aprende el ruido del ambiente y limpia sin matar el timbre.",lF2t:"Tiempo real",lF2:"Pensado para grabar y mezclar sin latencia perceptible.",lF3t:"Visual Yaguareté",lF3:"Tema oscuro fotorrealista, estándar de la casa.",
+support:"Apoya",supportText:"Los plugins son gratuitos. Si te ayudan, un café mantiene despierto al yaguareté:",footer:"Yaguareté Audio — plugins gratuitos, hechos en Brasil."}};
 function setLang(l){document.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=T[l][e.dataset.i]||""});
 document.querySelectorAll(".langbar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
 document.documentElement.lang=l==="pt"?"pt-BR":l;localStorage.setItem("yaguarete-lang",l)}
 document.querySelectorAll(".langbar button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
-document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+b.dataset.tab))});
 const saved=localStorage.getItem("yaguarete-lang");
 const nav=(navigator.language||"pt").slice(0,2);
 setLang(saved||(T[nav]?nav:"pt"));
